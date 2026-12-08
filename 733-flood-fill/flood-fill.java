@@ -1,38 +1,35 @@
 class Solution {
+    class Node{
+        int row;
+        int col;
+        Node(int row,int col){
+            this.row=row;
+            this.col=col;
+        }
+    }
     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
-        int n=image.length;
-        int m=image[0].length;
-     
-        int visited[][]=new int[n][m];
-        int scolor=image[sr][sc];
-     
-       
-        dfs(sr,sc,color,scolor,image,visited);
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                if(visited[i][j]==1){
-                    visited[i][j]=color;
-                }
-                else{
-                    visited[i][j]=image[i][j];
+        int m=image.length;
+        int n=image[0].length;
+        int visited[][] = new int[m][n];
+        int oldColor = image[sr][sc];
+        image[sr][sc] = color;
+        if(oldColor == color) return image;
+        Queue<Node> queue = new LinkedList<>();
+        int dir[][]= {{-1,0},{0,-1},{0,1},{1,0}};
+        queue.add(new Node(sr,sc));
+        while(!queue.isEmpty()){
+            Node poll= queue.poll();
+            int row=poll.row;
+            int col=poll.col;
+            for(int d[]:dir){
+                int r=row+d[0];
+                int c=col+d[1];
+                if(r>=0 && r<m && c>=0 && c<n  && image[r][c] == oldColor){
+                    queue.add(new Node(r,c));
+                    image[r][c] = color;
                 }
             }
         }
-        return visited;
-    }
-    public void dfs(int row,int col,int color,int scolor,int image[][],int visited[][]){
-        int n=image.length;
-        int m=image[0].length;
-
-        if(row<0 || row>=n || col<0 || col>=m || 
-        visited[row][col]==1 || image[row][col]!=scolor) return;
-
-         visited[row][col]=1;
-
-         dfs(row+1,col,color,scolor,image,visited);
-          dfs(row,col-1,color,scolor,image,visited);
-           dfs(row-1,col,color,scolor,image,visited);
-            dfs(row,col+1,color,scolor,image,visited);
-
+        return image;
     }
 }
